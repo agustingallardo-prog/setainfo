@@ -213,13 +213,15 @@
         <p><b>1. El agua (factor limitante).</b> Sin agua no hay setas, por bueno que sea todo lo demás, así que este bloque entra como <b>multiplicador aparte</b> y no se puede compensar con un pH perfecto ni con la temperatura ideal. Lo forman tres cosas:</p>
         <ul>
           <li><b>Lluvia disparadora</b> (peso 3): la lluvia que provoca la fructificación cayó días antes, porque el carpóforo tarda en formarse y hacerse visible. Cada día de lluvia pesa según lo lejos que quede del <b>retardo <i>L</i></b> de cada especie (boletus 8 d, níscalo 10 d, caesarea 12 d): el peso sube hasta <i>L</i> y luego decae con una cola larga, como una brotada que se va agotando. Lo ideal equivale a ~35–90 mm (por encima de ~200 mm se penaliza por encharcamiento). Ese umbral <b>se escala con lo seco que llegue el sitio</b>: en un suelo que ha bajado al 10 % buena parte del agua se gasta en rehidratar el terreno, mientras que en uno atlántico que no baja del 23 % hace falta bastante menos. Se mide con la humedad mínima de los últimos 60 días, que caracteriza el lugar y no salta de un día para otro. La tarjeta de cada especie indica el umbral que se está aplicando.</li>
+          <li><b>Humedad del aire desde el disparo</b> (peso 1,5): media de la humedad relativa desde unos días antes del disparo hasta hoy. Es agua que no cae como lluvia: con niebla y rocío el terreno no llega a secarse, y en bosque cerrado eso se mantiene mucho más que en campo abierto. Por debajo del 45 % la nota es cero; el óptimo empieza hacia el 72 %.</li>
           <li><b>Humedad del suelo sostenida</b> (peso 2): no basta con que el suelo esté húmedo hoy ni con que se mojara en su día; tiene que haberse <b>mantenido húmedo desde que se mojó</b>. Se busca el día más húmedo de la ventana disparadora y se toma el <b>mínimo desde ahí hasta hoy</b>: si por el camino se secó, la brotada se abortó. La sequía anterior a la lluvia no cuenta, porque de eso ya se encarga el retardo. Por debajo de ~12 % (punto de marchitez en estos suelos) la nota es cero; el óptimo empieza hacia el 24 %.</li>
         </ul>
         <p><b>2. El crecimiento (ahora).</b> Mientras la seta crece necesita condiciones que la acompañen, y esas se miran en los días recientes: <b>temperatura media de 5 días</b> (peso 2: boletus 9–18 °C, níscalo 8–16 °C, caesarea 16–24 °C), <b>temperatura máxima media de 5 días</b> (peso 1,5: por encima de ~26 °C el boletus se va a cero, el níscalo a 25 °C, la caesarea aguanta hasta 33 °C) y <b>temperatura del suelo de 5 días</b> (peso 2). La máxima va aparte porque la media diaria esconde los días de calor que secan el terreno y abortan los primordios.</p>
-        <p><b>3. El sitio (fijo).</b> <b>pH</b> (peso 2) y <b>arcilla</b> (peso 1) de SoilGrids: las tres prefieren suelos ácidos o ligeramente ácidos (el níscalo tolera más la caliza); los muy arcillosos se penalizan por encharcamiento. <b>Orientación</b> (peso 1), calculada con la altitud de 5 puntos a ~300 m: boletus y níscalo ganan en umbría; la caesarea, termófila, en solana.</p>
+        <p><b>3. El sitio (fijo).</b> <b>pH</b> (peso 1) y <b>arcilla</b> (peso 0,5) de SoilGrids: las tres prefieren suelos ácidos o ligeramente ácidos (el níscalo tolera más la caliza); los muy arcillosos se penalizan por encharcamiento. <b>Orientación</b> (peso 1), calculada con la altitud de 5 puntos a ~300 m: boletus y níscalo ganan en umbría; la caesarea, termófila, en solana.</p>
         <p>Cada factor da un valor de 0 a 1. Dentro de cada bloque se combinan con <b>media geométrica ponderada</b>; luego el bloque de crecimiento y sitio se <b>multiplica</b> por el bloque de agua. Así, con el terreno seco el índice cae aunque el resto sea perfecto.</p>
         <p>El <b>hábitat</b> se consulta en <b>5 puntos</b> (el elegido y cuatro a ~300 m) y se promedia, porque CORINE tiene ~100 m de resolución y en dehesa cambia de clase cada pocos cientos de metros: una sola celda no representa dónde buscas de verdad. Los valores son suaves a propósito (entre 0,45 y 1; solo el agua baja a 0,15), ya que un dato tan grueso no puede justificar por sí solo un castigo de varias veces.</p>
-        <p>Luego se multiplica por tres cosas: la <b>época del año</b>, un <b>castigo por helada</b> (rampa continua sobre la T. mín. de los últimos 7 días: daña el carpóforo ya formado, por debajo de 0 °C en el boletus y de −1 °C en el níscalo; la caesarea aguanta menos). La preferencia térmica de cada especie no va aquí, sino en la temperatura del aire y del suelo y el <b>hábitat</b> (CORINE Land Cover): sin arbolado no hay hongos micorrícicos. Frondosas, mixto y dehesa ×1; matorral esclerófilo ×0,8; cultivo o pastizal ×0,3; la caesarea en coníferas ×0,5. Frondosas, mixto y dehesa ×1; esclerófila ×0,9; matorral ×0,7; pastizal ×0,6; cultivo ×0,5. El <b>níscalo</b> al revés: necesita pinos (coníferas y mixto ×1; esclerófila ×0,7; frondosas y dehesa ×0,5). No distingue especie de árbol.</p>
+        <p><b>4. La temporada previa (multiplicador).</b> La lluvia acumulada entre <b>junio y octubre</b> indica si la temporada llega «cebada». Un verano y un principio de otoño secos estresan al árbol hospedador y al micelio, y la lluvia tardía no lo arregla de golpe: ×0,25 con 80 mm o menos, ×1 a partir de 200 mm. Es el factor que distingue dos días con el mismo suelo, la misma temperatura y la misma lluvia reciente pero con cosechas opuestas.</p>
+        <p>Luego se multiplica por tres cosas más: la <b>época del año</b>, un <b>castigo por helada</b> (rampa continua sobre la T. mín. de los últimos 7 días: daña el carpóforo ya formado, por debajo de 0 °C en el boletus y de −1 °C en el níscalo; la caesarea aguanta menos). La preferencia térmica de cada especie no va aquí, sino en la temperatura del aire y del suelo y el <b>hábitat</b> (CORINE Land Cover): sin arbolado no hay hongos micorrícicos. Frondosas, mixto y dehesa ×1; matorral esclerófilo ×0,8; cultivo o pastizal ×0,3; la caesarea en coníferas ×0,5. Frondosas, mixto y dehesa ×1; esclerófila ×0,9; matorral ×0,7; pastizal ×0,6; cultivo ×0,5. El <b>níscalo</b> al revés: necesita pinos (coníferas y mixto ×1; esclerófila ×0,7; frondosas y dehesa ×0,5). No distingue especie de árbol.</p>
         <p><b>Ventaja del retardo:</b> los próximos <i>L</i> días del pronóstico dependen de lluvia que <u>ya ha caído</u>, no de la previsión. Esa parte es bastante más fiable que el resto.</p>
         <h3>¿De dónde salen los retardos?</h3>
         <p>No hay una cifra validada ni universal; la bibliografía usa ventanas muy distintas y casi toda se ha hecho en pinares de Soria o en hayedos centroeuropeos, no en dehesa extremeña. Lo consultado:</p>
@@ -232,6 +234,10 @@
           <li>Para <i>Amanita caesarea</i> no se encontró ningún estudio con un retardo cuantificado.</li>
         </ul>
         <p>Los valores <i>L</i> de 8, 10 y 12 días son <b>hipótesis mías</b> dentro de ese rango, no resultados publicados. Si en tu zona ves otro retardo, se cambian en el campo <code>lag</code> del objeto <code>SPECIES</code>.</p>
+        <h3>De dónde salen los datos del tiempo</h3>
+        <p>Para los días <b>ya pasados</b> se usa el <b>reanálisis ERA5</b> (archivo de Open-Meteo), que asimila observaciones reales. Para los <b>próximos días</b>, el modelo de previsión. El empalme se corrige con el desfase medio de los 15 días comunes, porque las dos fuentes miden el suelo a distinta profundidad.</p>
+        <p>Esto importa más de lo que parece: el endpoint de previsión, aunque te deja pedir días pasados, devuelve ahí la salida del propio modelo, no observaciones. En montaña se equivoca mucho — en Hervás daba 28 mm donde ERA5 da 77 — y como el índice depende sobre todo del agua caída, el resultado salía mal. Fue el fallo de la v3.0.</p>
+
         <h3>¿Es fiable?</h3>
         <p>Es un <b>índice de favorabilidad heurístico y no calibrado</b>: sirve para <b>comparar días y detectar ventanas favorables</b>, no es una probabilidad real de encontrar setas. Además, "no encontrar" no equivale a "no hay": el hongo puede estar sin fructificar.</p>
         <p>Limitaciones: no distingue la especie de árbol hospedador ni la altitud fina; la temperatura y la humedad del suelo son de modelo (rejilla ~10 km) y el mapa de hábitat tiene celdas de ~100 m.</p>
@@ -253,20 +259,58 @@
         <p>El orden coincide con lo que se contaba: rojo casi en todas partes y una sola excepción clara. El <b>Montseny</b> es además el único punto con lluvia abundante (106 mm en 30 días frente a 18–83 mm en el resto), y el modelo lo señala sin que nadie se lo diga. El Bierzo, Valsaín y Soria quedan en el fondo, como decían los reportes.</p>
         <p>Lo que no encaja del todo es <b>Galicia</b>: en O Salnés sí se están cogiendo boletus y el modelo da 14. Ahí solo cayeron ~11 mm a finales de octubre, por debajo del umbral. El mismo reportaje decía que donde antes se veían cien setas ahora se ven cinco o diez, así que «pocas» puede ser una lectura razonable de un 14, pero no se puede dar por bueno sin comprobarlo en el campo.</p>
 
+        <h3>Contraste con el boletín de Micoaragón (27 nov 2026)</h3>
+        <p><a target="_blank" rel="noopener" href="https://www.micoaragon.es/informacion/observatorio-micologico">Micoaragón</a> (observatorio del CITA, cofinanciado por la UE) publica un boletín semanal con una tabla por comarcas: inicio de producción, producciones puntuales o generalizadas, últimas producciones, presión recolectora, agusanamiento y evolución de la producción. El del 27 de noviembre de 2026 califica la evolución como <b>«Mala» en las doce comarcas</b> de Aragón, con el boletus ya en «últimas producciones» en el Pirineo y Albarracín.</p>
+        <table style="margin-top:6px">
+          <tr><th>Comarca</th><th>Micoaragón</th><th>Boletus</th><th>Níscalo</th></tr>
+          <tr><td>Somontano</td><td>Mala</td><td style="color:var(--amber)"><b>42</b> ✗</td><td>58</td></tr>
+          <tr><td>Gúdar-Javalambre</td><td>Mala</td><td style="color:var(--red)">13</td><td>21</td></tr>
+          <tr><td>Pirineo occidental</td><td>Mala</td><td style="color:var(--red)">16</td><td>20</td></tr>
+          <tr><td>Pirineo oriental</td><td>Mala</td><td style="color:var(--red)">14</td><td>19</td></tr>
+          <tr><td>Bajo Aragón</td><td>Mala</td><td style="color:var(--red)">8</td><td>12</td></tr>
+          <tr><td>Sierra de Albarracín</td><td>Mala</td><td style="color:var(--red)">3</td><td>6</td></tr>
+          <tr><td>Moncayo</td><td>Mala</td><td style="color:var(--red)">2</td><td>3</td></tr>
+          <tr><td>Jiloca-Cuencas Mineras</td><td>Mala</td><td style="color:var(--red)">2</td><td>2</td></tr>
+        </table>
+        <p><b>Siete de ocho.</b> Todas en rojo salvo <b>Somontano</b>, que sale en 42 donde el boletín dice «mala»: es la comarca con más agua acumulada de las ocho (227 mm) y el suelo al 36 %, así que el modelo ve condiciones y no ve que la campaña se está acabando. Nótese además que el níscalo queda por encima del boletus en todas, lo que coincide con que el boletus esté ya en «últimas producciones».</p>
+
+        <h3>Contraste con el parte de Micocyl (20 nov 2026)</h3>
+        <p>Micocyl, el organismo que gestiona los acotados micológicos de Castilla y León, recorre cada semana los mismos montes desde septiembre. Su parte del 20 de noviembre de 2026 valora las nueve provincias. Es <b>cualitativo</b> (no publica kilos por hectárea), pero viene de una fuente profesional y el modelo <b>no se ha ajustado con ninguno de estos sitios</b>, así que sirve como comprobación independiente.</p>
+        <table style="margin-top:6px">
+          <tr><th>Provincia</th><th>Parte de Micocyl</th><th>Boletus</th><th>Níscalo</th></tr>
+          <tr><td>Palencia (Velilla)</td><td>«La producción aumenta»</td><td style="color:var(--amber)"><b>56</b></td><td>49</td></tr>
+          <tr><td>Ávila (Gredos)</td><td>«La producción es baja»</td><td style="color:var(--amber)">46</td><td>49</td></tr>
+          <tr><td>León (hayedos)</td><td>«El boletus apenas ha salido»</td><td>38</td><td>52</td></tr>
+          <tr><td>Zamora (Sanabria)</td><td>«El boletus todavía escasea»</td><td>37</td><td>64</td></tr>
+          <tr><td>Soria (pinares)</td><td>Boletus baja, níscalo sube</td><td>36</td><td>30</td></tr>
+          <tr><td>Burgos (Montes de Oca)</td><td>Boletus baja, níscalo moderado</td><td>32</td><td>33</td></tr>
+          <tr><td>Valladolid (pinares)</td><td>El níscalo empieza a salir</td><td>29</td><td>28</td></tr>
+          <tr><td>Salamanca</td><td>«El boletus todavía escasea»</td><td style="color:var(--red)">24</td><td>25</td></tr>
+          <tr><td>Segovia</td><td>«La producción es baja»</td><td style="color:var(--red)"><b>17</b></td><td>16</td></tr>
+        </table>
+        <p><b>Lo que acierta:</b> ninguna provincia sale en verde, que es justo lo que describe el parte para el boletus en toda la comunidad. Y los dos extremos coinciden: <b>Segovia</b>, la única con «producción baja» explícita junto a Ávila, es la nota más baja del modelo (17); <b>Palencia-Velilla</b>, el único sitio que el parte describe como «aumenta», es la más alta (56).</p>
+        <p><b>Lo que falla:</b> en <b>Ávila</b> el parte dice «baja» y el modelo da 46, de lo más alto de la tabla. Y en <b>Soria</b> el parte describe al níscalo fructificando por encima del boletus en los pinares, mientras el modelo los da al revés (30 frente a 36). Ese segundo fallo tiene una causa conocida: el servicio de hábitat (CORINE) estaba caído ese día, y sin él el níscalo pierde la ventaja que se le asigna en coníferas. Las notas de níscalo de esta tabla, por tanto, están calculadas sin ese factor.</p>
+
         <h3>Contraste con observaciones reales (Deleitosa)</h3>
-        <p>Siete salidas reales, con su fecha, frente a lo que dice el modelo <b>después</b> de las correcciones v2.1 a v2.5. No es una validación estadística: son siete datos de un solo punto, y las correcciones se hicieron a partir de los cuatro negativos, así que esos no son una prueba independiente. Los tres positivos de 2023 y 2024 sí lo son, porque aparecieron cuando el modelo ya estaba corregido.</p>
+<p class="note" style="text-align:left">Cifras actualizadas a la v3.0, con datos de reanálisis. La última fila es de otro sitio (Valle del Ambroz, castañar de montaña) y el modelo <b>falla</b>: ver las limitaciones más abajo.</p>
+        <p>Nueve salidas reales, con su fecha, frente a lo que dice el modelo <b>después</b> de las correcciones v2.1 a v3.3. No es una validación estadística: son ocho datos de un solo punto, y las correcciones se hicieron a partir de los cuatro negativos, así que esos no son una prueba independiente. Los tres positivos de 2023 y 2024 sí lo son, porque aparecieron cuando el modelo ya estaba corregido.</p>
         <table style="margin-top:6px">
           <tr><th>Fecha</th><th>En el campo</th><th>Boletus</th></tr>
-          <tr><td>11 nov 2023</td><td><b>Boletus</b> y amanitas</td><td style="color:var(--green)"><b>87</b> ✓</td></tr>
-          <tr><td>20 oct 2024</td><td>Hubo setas (macrolepiotas)</td><td style="color:var(--green)"><b>87</b> ✓</td></tr>
-          <tr><td>3 nov 2024</td><td><b>Cosecha de boletus</b></td><td style="color:var(--green)"><b>87</b> ✓</td></tr>
-          <tr><td>20 oct 2026</td><td>Nada, terreno seco</td><td style="color:var(--red)"><b>28</b> ✓</td></tr>
-          <tr><td>27 oct 2026</td><td>Nada, terreno seco</td><td style="color:var(--red)"><b>6</b> ✓</td></tr>
-          <tr><td>29 oct 2026</td><td>Nada, terreno seco</td><td style="color:var(--red)"><b>3</b> ✓</td></tr>
-          <tr><td>1–2 nov 2026</td><td>Nada, terreno seco</td><td style="color:var(--red)"><b>4</b> ✓</td></tr>
+          <tr><td>11 nov 2023</td><td><b>Boletus</b> y amanitas</td><td style="color:var(--green)"><b>92</b> ✓</td></tr>
+          <tr><td>20 oct 2024</td><td>Hubo setas (macrolepiotas)</td><td style="color:var(--green)"><b>93</b> ✓</td></tr>
+          <tr><td>3 nov 2024</td><td><b>Cosecha de boletus</b></td><td style="color:var(--green)"><b>88</b> ✓</td></tr>
+          <tr><td>20 oct 2026</td><td>Nada, terreno seco</td><td style="color:var(--red)"><b>7</b> ✓</td></tr>
+          <tr><td>27 oct 2026</td><td>Nada, terreno seco</td><td style="color:var(--red)"><b>5</b> ✓</td></tr>
+          <tr><td>29 oct 2026</td><td>Nada, terreno seco</td><td style="color:var(--red)"><b>4</b> ✓</td></tr>
+          <tr><td>1–2 nov 2026</td><td>Nada, terreno seco</td><td style="color:var(--red)"><b>3</b> ✓</td></tr>
+          <tr><td>oct–nov 2026</td><td>Valle del Ambroz: <b>sí hay setas</b></td><td style="color:var(--amber)"><b>30–51</b> ~</td></tr>
+          <tr><td>21–22 nov 2026</td><td>Deleitosa: setas, pero <b>muy pocas</b></td><td style="color:var(--amber)"><b>33</b> ✓</td></tr>
         </table>
-        <p>El contraste entre temporadas es lo más claro. En <b>2023</b> cayeron 48 mm el 19 de octubre y siguió lloviendo casi a diario: el suelo se mantuvo entre el 33 % y el 41 % hasta mediados de noviembre, con el índice clavado en 87 durante tres semanas. En <b>2024</b> cayeron ~132 mm en once días de octubre y el suelo aguantó entre el 25 % y el 42 % durante seis semanas, otra vez con 87. En <b>2026</b> cayeron 39 mm a principios de octubre, el suelo bajó al 11 % y el índice se quedó entre 3 y 28.</p>
-        <p>Para seguir afinándolo hace falta más de lo mismo: anotar qué días hay setas y qué días no. Si el verde no coincide con tus buenas salidas, hay que tocar los parámetros del objeto <code>SPECIES</code>.</p>
+        <p>Los tres positivos llevan el terreno actual del punto aplicado al tiempo real de aquel año. El contraste entre temporadas es lo más claro. En <b>2023</b> cayeron 48 mm el 19 de octubre y siguió lloviendo casi a diario: el suelo se mantuvo entre el 33 % y el 41 % hasta mediados de noviembre, con el índice clavado en 87 durante tres semanas. En <b>2024</b> cayeron ~132 mm en once días de octubre y el suelo aguantó entre el 25 % y el 42 % durante seis semanas, otra vez con 87. En <b>2026</b> cayeron 39 mm a principios de octubre, el suelo bajó al 11 % y el índice se quedó entre 3 y 28.</p>
+        <p><b>El límite más serio ahora mismo:</b> las ocho observaciones son de <b>un solo punto</b>, una dehesa de 650 m en Cáceres. Los umbrales están ajustados a ese sitio y se aplican tal cual a todo el país, incluidos castañares de montaña y hayedos atlánticos, que retienen el agua de forma muy distinta. En el Valle del Ambroz, por ejemplo, el índice sale bajo mientras se están recogiendo setas.</p>
+        <p>Ese caso ya se explica en buena parte, y fue lo que llevó a la v3.2. El Ambroz y Deleitosa recibieron <b>la misma lluvia de octubre</b> (70 mm los dos, los días 3 al 6), pero llegaron con veranos muy distintos: 90 mm frente a 31 mm. El suelo lo refleja — el Ambroz subió al 34 % y aguantó entre el 20 y el 31 %, Deleitosa no pasó del 22 % y cayó al 16 %. Con el factor de verano, el modelo da al Ambroz <b>38–51 entre el 10 y el 25 de octubre</b>, frente al 11–23 de Deleitosa en esas mismas fechas: lo ordena bien.</p>
+        <p>Lo que queda sin cuadrar es el <b>momento</b>: el modelo sitúa esa brotada en la segunda quincena de octubre y a primeros de noviembre ya la da por agotada (11). Si se siguen cogiendo setas ahora, puede ser la cola de esa misma brotada, o lluvia local que la rejilla de ~9 km no capta en un valle estrecho contra la Sierra de Béjar.</p>
+        <p>Para seguir afinándolo hace falta lo mismo que hasta ahora, pero <b>de más sitios</b>: fecha, lugar concreto, especie y si hubo setas o no. Con eso se pueden ajustar los parámetros del objeto <code>SPECIES</code> por tipo de monte, en lugar de usar los de una dehesa en todas partes.</p>
       </div>
     </div>
     <div class="tab method" id="tab-about">
@@ -292,7 +336,76 @@
 
     <div class="tab method" id="tab-versiones">
       <div class="card">
-        <b>Historial del algoritmo</b> <span class="note">(versión actual: 2.6)</span>
+        <b>Historial del algoritmo</b> <span class="note">(versión actual: 3.5)</span>
+        <h3>v3.5 · 28 nov 2026 · La temporada no cambia de golpe el día 1</h3>
+        <ul>
+          <li>Contrastado el modelo con dos fuentes profesionales ajenas (Micocyl en Castilla y León y Micoaragón en Aragón), los dos fallos que aparecieron eran del mismo tipo: finales de noviembre, con agua de sobra, donde el modelo decía «media» y los técnicos «mala».</li>
+          <li><b>Causa:</b> el factor de época del año era un <b>escalón mensual</b>. Para el boletus valía 1,00 todos los días de noviembre y caía a 0,60 el 1 de diciembre. Ni la campaña se acaba de un día para otro, ni finales de noviembre es igual que principios.</li>
+          <li><b>Arreglo:</b> ahora se interpola entre meses, anclando cada valor a mitad de mes. El 27 de noviembre sale ×0,84 en vez de ×1,00, y desaparece el salto artificial del día 1.</li>
+          <li><b>Efecto:</b> las tres cosechas buenas de Deleitosa <b>suben</b> a 88–93 (eran 94–100 antes de esta tanda y no se tocan por el cambio de época, que en primeros de noviembre sigue valiendo 1,00), los días sin setas bajan a <b>3–7</b> y el fin de semana de «muy pocas» queda en <b>33</b>. La separación se ensancha por los dos extremos.</li>
+          <li>Los dos fallos mejoran pero <b>no se arreglan</b>: Somontano pasa de 50 a 42 y Ávila de 46 a 43, ambos todavía en ámbar donde los técnicos dicen «mala».</li>
+        </ul>
+        <h3>Contraste externo · 28 nov 2026</h3>
+        <ul>
+          <li>Primera comprobación con una <b>fuente profesional ajena</b>: el parte micológico de <a target="_blank" rel="noopener" href="https://www.micocyl.es/">Micocyl</a> del 20 de noviembre de 2026, que valora las nueve provincias de Castilla y León. El modelo no se había ajustado con ninguno de esos sitios.</li>
+          <li><b>Acierta el nivel general:</b> ninguna provincia sale en verde, igual que describe el parte para el boletus. Y clava los dos extremos: Segovia, con «producción baja», es la nota más baja (17); Palencia-Velilla, el único sitio donde el parte dice que «aumenta», la más alta (56).</li>
+          <li><b>Falla en Ávila</b> (el parte dice «baja» y el modelo da 46) y en el orden entre especies en Soria, donde el parte pone al níscalo por encima del boletus en pinares y el modelo lo da al revés. La segunda tiene causa conocida: CORINE estaba caído y sin él el níscalo pierde su ventaja en coníferas.</li>
+          <li>Micocyl <b>no publica kilos por hectárea</b> aunque los mide semanalmente, y su visor de producción estimada (baja/media/alta por acotado) no se puede leer de forma automática. La tabla completa está en la pestaña Método.</li>
+        </ul>
+        <h3>v3.4 · 28 nov 2026 · Lo que no se puede comprobar, pesa menos</h3>
+        <ul>
+          <li>Revisados los factores que la bibliografía documenta y aquí faltan, el resultado es sobre todo negativo, y conviene dejarlo escrito.</li>
+          <li><b>Especie de árbol:</b> el Mapa Forestal de España (MITECO) sigue sin servir. Su WMS responde, pero con un error interno del servidor en vez de datos.</li>
+          <li><b>Densidad del arbolado</b> (área basimétrica, el predictor de estructura forestal más citado, con un óptimo de unos 40 m²/ha para el boletus) y <b>edad de la masa</b>: no se ha encontrado fuente abierta que los dé por coordenadas.</li>
+          <li><b>Hallazgo metodológico:</b> las nueve observaciones son <b>de un solo punto</b>, así que pH, arcilla, orientación y hábitat valen lo mismo en todas. No pueden confirmarse ni refutarse con estos datos: solo se validan los factores que cambian con el tiempo. En Deleitosa, además, el pH (6,2) y la arcilla (16 %) puntúan 1,00, o sea que no hacen nada.</li>
+          <li><b>Cambio:</b> como un estudio de pinares no encontró el suelo significativo y aquí no se puede validar, el <b>pH baja de peso 2 a 1</b> y la <b>arcilla de 1 a 0,5</b>. Las nueve observaciones no se mueven, lo cual era de esperar.</li>
+          <li><b>Aviso visible:</b> cuando el servicio de hábitat (CORINE) no responde — estaba caído este mismo día — la tarjeta lo dice con un <i>«no disponible, no penaliza»</i> en lugar de omitir la línea en silencio.</li>
+        </ul>
+        <h3>v3.3 · 28 nov 2026 · La lluvia tardía no ceba</h3>
+        <ul>
+          <li><b>Sexta corrección desde el campo:</b> el 21 y 22 de noviembre había setas en Deleitosa, pero <b>muy pocas</b>, y el modelo daba 53. Todos los factores de agua y temperatura estaban al máximo; lo único que frenó la nota fue el verano.</li>
+          <li><b>El diagnóstico:</b> comparados el 3 de noviembre de 2024 (buena cosecha) y el 21 de noviembre de 2026 (muy pocas), <b>todo lo que el modelo mira es equivalente o mejor en 2026</b>: humedad del suelo 33 % frente a 39 %, temperatura del suelo 14 frente a 13 °C, lluvia de 30 días 190 frente a 208 mm. Lo que cambia está antes: la lluvia de junio a octubre fue de <b>258 mm en 2024 y 101 mm en 2026</b>.</li>
+          <li>En 2026 cayeron 208 mm en noviembre: suficiente para disparar la fructificación, demasiado tarde para cebar el terreno. Se descartó que fuera la <b>duración de la sequía</b>: 2024 tuvo la racha seca más larga de los seis años (82 días) y fue buena temporada.</li>
+          <li><b>Arreglo:</b> la ventana de cebado pasa de junio–septiembre a <b>junio–octubre</b>, con el umbral recalibrado (×0,25 con 80 mm o menos, ×1 a partir de 200 mm). Es el agua que recibe el sistema <i>antes</i> de la ventana de fructificación.</li>
+          <li><b>Efecto:</b> aparecen tres niveles bien ordenados donde antes había dos. Cosechas buenas <b>94–100</b>, muy pocas <b>38</b>, nada <b>3–8</b>. Y el Valle del Ambroz (161 mm de ventana) queda por encima de Deleitosa (101 mm) el mismo día: 44 frente a 38.</li>
+        </ul>
+        <h3>Infraestructura · 9 nov 2026 (el algoritmo no cambia)</h3>
+        <ul>
+          <li>OpenStreetMap empezó a devolver teselas de <b>«Access blocked»</b>. Sus servidores los mantienen voluntarios y su política de uso no admite que una aplicación tire de ellos; el bloqueo lo provocaron las decenas de recargas de las pruebas de desarrollo.</li>
+          <li>Se han sustituido las <b>tres</b> dependencias de infraestructura voluntaria de OSM:</li>
+          <li><b>Mapa base:</b> ahora el topográfico MTN del Instituto Geográfico Nacional por defecto, más mapa, satélite y relieve de Esri. Cinco capas en total y ninguna de servidores voluntarios.</li>
+          <li><b>Buscador de lugares:</b> del de OSM al geocodificador de Open-Meteo, que está pensado para aplicaciones.</li>
+          <li><b>Comunidad y municipio</b> (pestaña Normativa): a BigDataCloud, pensado para uso desde el navegador. De paso ahora también da la provincia.</li>
+          <li>Se retira la consulta a <b>Overpass</b>, también voluntaria, que solo servía para un dato informativo de cobertura cercana que no entraba en el cálculo.</li>
+          <li>Corregidas unas etiquetas de cierre mal formadas en los enlaces de las fuentes, de un cambio anterior.</li>
+        </ul>
+        <h3>v3.2 · 6 nov 2026 · El verano manda más de lo que parecía</h3>
+        <ul>
+          <li>Repasando bibliografía apareció un factor que el modelo ignoraba por completo: la <b>precipitación acumulada de finales de verano</b>. La revisión de Domínguez-Núñez y Oliet la cita como motor de la producción, y otros trabajos señalan que la sequía de verano daña al árbol hospedador y que <b>la lluvia de otoño no lo repara de inmediato</b>.</li>
+          <li>Los datos lo confirman de forma rotunda. En Deleitosa, los dos años con setas tuvieron <b>83 y 69 mm</b> de lluvia entre junio y septiembre; el año malo, <b>31 mm</b>. Y el Valle del Ambroz, donde sí hay setas, tuvo <b>90 mm</b> de verano con <b>la misma lluvia de octubre</b> que Deleitosa (70 mm en ambos).</li>
+          <li>Se ve en el suelo: tras las mismas lluvias del 3 al 6 de octubre, el Ambroz subió al 34 % y se mantuvo entre el 20 y el 31 %; Deleitosa no pasó del 22 % y cayó al 16 %.</li>
+          <li><b>Nuevo multiplicador «verano previo»:</b> ×0,45 con 20 mm o menos entre junio y septiembre, ×1 a partir de 75 mm. Se consulta con una petición aparte al archivo.</li>
+          <li>Se descartó otra hipótesis de la misma revisión: que la productividad del año anterior prediga la cosecha. En Deleitosa <b>no se sostiene</b>: 2026 ha sido el año hidrológico más lluvioso de los seis (893 mm) y la campaña es la peor. Lo que separa no es el total anual sino el reparto, en concreto el verano.</li>
+          <li>Con esto, los días de Deleitosa quedan en <b>4–11</b> sin setas y <b>77–86</b> con setas, y el historial ordena las temporadas igual que la lluvia de verano: 2023 y 2024 arriba, 2025 y 2026 abajo.</li>
+          <li>La cola del núcleo de lluvia pasa de 2 a 3 veces el retardo, ahora que el multiplicador de verano impide que eso infle los años secos.</li>
+        </ul>
+        <h3>v3.1 · 5 nov 2026 · El agua que no cae como lluvia</h3>
+        <ul>
+          <li>Idea venida del campo: aunque no llueva, si el aire está húmedo el terreno no se seca, y en bosque cerrado esa humedad se mantiene. La niebla y el rocío aportan agua que no cuenta como precipitación.</li>
+          <li>Se comprobó con datos antes de añadirlo, y el resultado es contundente. En los <b>tres días con setas</b> la humedad media del aire fue del <b>78–87 %</b>; en los <b>cuatro sin setas</b>, del <b>55–65 %</b>. El déficit de presión de vapor iba de 0,20–0,34 frente a 0,64–0,94.</li>
+          <li>Nuevo factor en el bloque de agua (peso 1,5): <b>humedad del aire desde el disparo</b>. No es la de hoy, sino la del periodo que mojó el terreno y lo que ha venido después, igual que la lluvia disparadora.</li>
+          <li>Con él, los días de Deleitosa quedan en <b>7–23</b> sin setas y <b>86–100</b> con setas.</li>
+          <li><b>No arregla el Valle del Ambroz</b>, y conviene decirlo: allí la humedad del aire desde el disparo es del 57 %, la misma que en los días sin setas de Deleitosa.</li>
+        </ul>
+        <h3>v3.0 · 5 nov 2026 · Los datos estaban mal</h3>
+        <ul>
+          <li><b>Quinta corrección desde el campo, y la más grave:</b> se habían recolectado setas en el Valle del Ambroz y la app daba casi cero. Al mirarlo, el fallo no estaba en el algoritmo sino en <b>los datos de partida</b>.</li>
+          <li><b>Causa:</b> el endpoint de previsión de Open-Meteo, para los días ya pasados, no devuelve observaciones sino la salida del propio modelo de pronóstico. En terreno de montaña se equivoca mucho. En Hervás daba <b>28 mm</b> donde el reanálisis ERA5 da <b>77 mm</b>, y una humedad de suelo del 11 % frente al 19 % real. El sesgo era sistemático: el modelo infravaloraba la humedad del suelo en los cinco puntos comprobados.</li>
+          <li><b>Arreglo:</b> el pasado se toma ahora del <b>reanálisis ERA5</b> (que asimila observaciones) y el modelo de previsión queda solo para el futuro. Como las dos fuentes miden el suelo a distinta profundidad, el empalme se corrige con el desfase medio de los 15 días comunes para que no haya escalón. La barra de estado indica qué fuente se está usando.</li>
+          <li><b>Recalibración obligada:</b> todos los umbrales estaban ajustados sobre los datos sesgados, así que hubo que rehacerlos con los valores de ERA5. Con datos correctos las siete observaciones de Deleitosa se separan mucho mejor que antes: los cuatro días sin setas quedan en <b>4–16</b> y los tres con setas en <b>82–100</b> (antes eran 4–28 frente a 87).</li>
+          <li>La humedad del suelo que distingue un día bueno de uno malo resulta ser <b>17 % frente a 25–33 %</b>, y la lluvia disparadora <b>6–29 mm frente a 57–65 mm</b>. Son los umbrales que se han puesto.</li>
+          <li>La cola del núcleo de lluvia se alarga de 1,5 a 2 veces el retardo: una brotada no se acaba por calendario, sino cuando el suelo se seca.</li>
+        </ul>
         <h3>v2.6 · 3 nov 2026 · La lluvia que hace falta depende del sitio</h3>
         <ul>
           <li>El umbral de lluvia disparadora estaba calibrado para dehesa extremeña, donde el suelo baja al 10 % y buena parte del agua se gasta en rehidratar el terreno. En el norte húmedo, donde no baja del 23 %, pedía demasiada lluvia.</li>
@@ -392,7 +505,7 @@
         </ul>
         <h3>v1.2 · 3 nov 2026 · Terreno</h3>
         <ul>
-          <li>Nuevos factores de suelo desde SoilGrids: <b>pH</b> (peso 2) y <b>arcilla</b> (peso 1). Los suelos calizos puntúan muy bajo; los muy arcillosos se penalizan.</li>
+          <li>Nuevos factores de suelo desde SoilGrids: <b>pH</b> (peso 1) y <b>arcilla</b> (peso 0,5). Los suelos calizos puntúan muy bajo; los muy arcillosos se penalizan.</li>
           <li>Tarjeta "Terreno" con pH, textura, materia orgánica y cobertura cercana (OpenStreetMap, solo informativa).</li>
           <li>Si el servicio de suelo no responde, esos factores se omiten y se calcula solo con el tiempo.</li>
         </ul>
@@ -409,7 +522,9 @@
         </ul>
         <h3>Ideas pendientes</h3>
         <ul>
-          <li>Especie concreta de árbol hospedador (Mapa Forestal de España): sigue siendo el hueco más importante.</li>
+          <li>Especie concreta de árbol hospedador: sigue siendo el hueco más importante. El Mapa Forestal de España lo daría, pero su servicio devuelve un error interno (comprobado el 28 nov 2026).</li>
+          <li>Densidad y edad del arbolado: documentadas en la bibliografía, sin fuente abierta por coordenadas.</li>
+          <li><b>Observaciones de otros sitios:</b> con las nueve de un solo punto, ningún factor del terreno puede validarse.</li>
           <li>Calibrar los retardos (<code>lag</code>) con hallazgos reales de la zona: es lo que falta para que las cifras signifiquen algo.</li>
           <li>Retardo variable con la temperatura (con calor el carpóforo crece antes) e interacciones agua × temperatura × época.</li>
           <li>Validación frente a un modelo simple de solo época del año.</li>
@@ -429,28 +544,30 @@
 
         <h3>Servicios de datos (todos públicos y gratuitos)</h3>
         <ul>
-          <li><a target="_blank" rel="noopener" href="https://open-meteo.com/">Open-Meteo</a target="_blank" rel="noopener"> — previsión, histórico (reanálisis ERA5), temperatura y humedad del suelo, evapotranspiración y altitud. Gratuito para uso no comercial.</li>
-          <li><a target="_blank" rel="noopener" href="https://soilgrids.org/">SoilGrids (ISRIC)</a target="_blank" rel="noopener"> — pH, textura y materia orgánica del suelo, resolución ~250 m. Licencia CC-BY 4.0.</li>
-          <li><a target="_blank" rel="noopener" href="https://land.copernicus.eu/en/products/corine-land-cover">CORINE Land Cover (Agencia Europea de Medio Ambiente)</a target="_blank" rel="noopener"> — tipo de cubierta vegetal, resolución ~100 m.</li>
-          <li><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/">OpenStreetMap</a target="_blank" rel="noopener"> y <a target="_blank" rel="noopener" href="https://overpass-api.de/">Overpass API</a target="_blank" rel="noopener"> — mapa base, búsqueda de lugares y cobertura cercana (ODbL).</li>
-          <li><a target="_blank" rel="noopener" href="https://pnoa.ign.es/">PNOA · Instituto Geográfico Nacional</a target="_blank" rel="noopener"> — ortofoto de España (CC-BY 4.0). Satélite mundial de Esri y relieve de <a target="_blank" rel="noopener" href="https://opentopomap.org/">OpenTopoMap</a target="_blank" rel="noopener">.</li>
-          <li><a target="_blank" rel="noopener" href="https://leafletjs.com/">Leaflet</a target="_blank" rel="noopener"> — biblioteca del mapa (BSD).</li>
+          <li><a target="_blank" rel="noopener" href="https://open-meteo.com/">Open-Meteo</a> — previsión, histórico (reanálisis ERA5), temperatura y humedad del suelo, evapotranspiración y altitud. Gratuito para uso no comercial.</li>
+          <li><a target="_blank" rel="noopener" href="https://soilgrids.org/">SoilGrids (ISRIC)</a> — pH, textura y materia orgánica del suelo, resolución ~250 m. Licencia CC-BY 4.0.</li>
+          <li><a target="_blank" rel="noopener" href="https://land.copernicus.eu/en/products/corine-land-cover">CORINE Land Cover (Agencia Europea de Medio Ambiente)</a> — tipo de cubierta vegetal, resolución ~100 m.</li>
+          <li><a target="_blank" rel="noopener" href="https://www.ign.es/">Instituto Geográfico Nacional</a> — mapa topográfico MTN y ortofoto PNOA de España (CC-BY 4.0).</li>
+          <li><a target="_blank" rel="noopener" href="https://www.esri.com/">Esri</a> — mapa mundial, satélite y relieve.</li>
+          <li><a target="_blank" rel="noopener" href="https://api.bigdatacloud.net/">BigDataCloud</a> — comunidad y municipio a partir de las coordenadas.</li>
+          <li><a target="_blank" rel="noopener" href="https://pnoa.ign.es/">PNOA · Instituto Geográfico Nacional</a> — ortofoto de España (CC-BY 4.0). Satélite mundial de Esri y relieve de <a target="_blank" rel="noopener" href="https://opentopomap.org/">OpenTopoMap</a>.</li>
+          <li><a target="_blank" rel="noopener" href="https://leafletjs.com/">Leaflet</a> — biblioteca del mapa (BSD).</li>
         </ul>
 
         <h3>Bibliografía consultada</h3>
         <p class="note" style="text-align:left">Ninguna de estas fuentes da un retardo válido para dehesa extremeña: los estudios españoles son de pinares de Soria y los centroeuropeos de hayedos. Se usaron para acotar el orden de magnitud, no para fijar los valores.</p>
         <ul>
-          <li><a target="_blank" rel="noopener" href="https://www.biorxiv.org/content/10.64898/2025.12.12.693895v1">Predicting porcini: a decade of sporocarp monitoring…</a target="_blank" rel="noopener"> (bioRxiv, <b>preprint sin revisión por pares</b>). 10 años de <i>Boletus edulis</i> en hayedo alemán. Ventana de 5 días previos; óptimo térmico 13,2 °C.</li>
-          <li><a target="_blank" rel="noopener" href="https://doi.org/10.1093/forestry/cpac031">Domínguez-Núñez &amp; Oliet (2023), <i>Management of mushroom resources in Spanish forests: a review</i></a target="_blank" rel="noopener">, Forestry 96(2):135–154. Revisión de referencia para factores, inventario y modelos españoles.</li>
-          <li><a target="_blank" rel="noopener" href="https://www.researchgate.net/publication/320868761_Effect_of_climatic_and_soil_moisture_conditions_on_mushroom_productivity_and_related_ecosystem_services_in_Mediterranean_pine_stands_facing_climate_change">Effect of climatic and soil moisture conditions on mushroom productivity…</a target="_blank" rel="noopener"> (Agricultural and Forest Meteorology, 2018). Pinares mediterráneos: la precipitación actúa con un mes de retraso.</li>
-          <li><a target="_blank" rel="noopener" href="https://www.researchgate.net/publication/249234081_Effects_of_temperature_and_rainfall_on_fruiting_of_macrofungi_in_oak_forests_of_the_Mediterranean_area">Effects of temperature and rainfall on fruiting of macrofungi in oak forests of the Mediterranean area</a target="_blank" rel="noopener">. Encinares: el agua del suelo es el motor principal.</li>
-          <li><a target="_blank" rel="noopener" href="https://doi.org/10.3390/su16135656">Martínez-Rodrigo et al. (2024), <i>Assessment of Mycological Possibility Using Machine Learning Models</i></a target="_blank" rel="noopener">, Sustainability 16:5656. <i>Lactarius deliciosus</i> en <i>Pinus pinaster</i> de Soria; las heladas de diciembre cortan la producción.</li>
-          <li><a target="_blank" rel="noopener" href="https://www.sciencedirect.com/science/article/abs/pii/S1754504823000922">Tracing the spatial extent and lag time of carbon transfer from Picea abies to ectomycorrhizal fungi</a target="_blank" rel="noopener">. El flujo de carbono al carpóforo culmina 17–21 días después de la fotosíntesis.</li>
+          <li><a target="_blank" rel="noopener" href="https://www.biorxiv.org/content/10.64898/2025.12.12.693895v1">Predicting porcini: a decade of sporocarp monitoring…</a> (bioRxiv, <b>preprint sin revisión por pares</b>). 10 años de <i>Boletus edulis</i> en hayedo alemán. Ventana de 5 días previos; óptimo térmico 13,2 °C.</li>
+          <li><a target="_blank" rel="noopener" href="https://doi.org/10.1093/forestry/cpac031">Domínguez-Núñez &amp; Oliet (2023), <i>Management of mushroom resources in Spanish forests: a review</i></a>, Forestry 96(2):135–154. Revisión de referencia para factores, inventario y modelos españoles.</li>
+          <li><a target="_blank" rel="noopener" href="https://www.researchgate.net/publication/320868761_Effect_of_climatic_and_soil_moisture_conditions_on_mushroom_productivity_and_related_ecosystem_services_in_Mediterranean_pine_stands_facing_climate_change">Effect of climatic and soil moisture conditions on mushroom productivity…</a> (Agricultural and Forest Meteorology, 2018). Pinares mediterráneos: la precipitación actúa con un mes de retraso.</li>
+          <li><a target="_blank" rel="noopener" href="https://www.researchgate.net/publication/249234081_Effects_of_temperature_and_rainfall_on_fruiting_of_macrofungi_in_oak_forests_of_the_Mediterranean_area">Effects of temperature and rainfall on fruiting of macrofungi in oak forests of the Mediterranean area</a>. Encinares: el agua del suelo es el motor principal.</li>
+          <li><a target="_blank" rel="noopener" href="https://doi.org/10.3390/su16135656">Martínez-Rodrigo et al. (2024), <i>Assessment of Mycological Possibility Using Machine Learning Models</i></a>, Sustainability 16:5656. <i>Lactarius deliciosus</i> en <i>Pinus pinaster</i> de Soria; las heladas de diciembre cortan la producción.</li>
+          <li><a target="_blank" rel="noopener" href="https://www.sciencedirect.com/science/article/abs/pii/S1754504823000922">Tracing the spatial extent and lag time of carbon transfer from Picea abies to ectomycorrhizal fungi</a>. El flujo de carbono al carpóforo culmina 17–21 días después de la fotosíntesis.</li>
           <li>Para <i>Amanita caesarea</i> no se encontró ningún estudio con un retardo cuantificado; solo fuentes divulgativas que hablan de 15–20 días tras las lluvias.</li>
         </ul>
       </div>
     </div>
-    <p class="note">Estimación orientativa. No sustituye la identificación experta; respeta la normativa de recolección. Datos: Open-Meteo, OpenStreetMap.</p>
+    <p class="note">Estimación orientativa. No sustituye la identificación experta; respeta la normativa de recolección. Datos: Open-Meteo, ERA5, SoilGrids, CORINE, IGN y Esri.</p>
   </section>
 </main>
 
@@ -467,28 +584,31 @@ const frostRamp = (lo,hi) => t => t<=lo ? 0.25 : t>=hi ? 1 : 0.25 + 0.75*(t-lo)/
 const SPECIES = {
   boletus:  { title:'Boletus', sub:'edulis / aereus / pinophilus…', color:'#8b5a2b',
     lag:8, // días entre el disparo y la seta visible (hipótesis; ver pestaña Método)
-    rainTrig:[10,35,90,200], tmean:[3,9,18,23], soilT:[5,9,17,22], soilM:[0.12,0.24,0.42,0.55],
+    rainTrig:[15,55,110,220], rh:[45,72,100,101], tmean:[3,9,18,23], soilT:[5,9,17,22], soilM:[0.17,0.26,0.42,0.55],
     ph:[4,4.8,6.8,7.8], clay:[-1,0,32,50], tmax:[0,10,19,26], aspect:[-3,1,1.5,2], // boletus: prefiere umbría
     frostPenalty:frostRamp(-5,0),
     season:[0.5,0.3,0.2,0.7,0.7,0.4,0.4,0.4,1,1,1,0.6] },
   caesarea: { title:'Amanita caesarea', sub:'amanita de los césares / oronja', color:'#e07b00',
     lag:12,
-    rainTrig:[12,40,100,210], tmean:[11,16,24,28], soilT:[11,15,23,27], soilM:[0.12,0.22,0.40,0.55],
+    rainTrig:[18,60,120,230], rh:[45,70,100,101], tmean:[11,16,24,28], soilT:[11,15,23,27], soilM:[0.17,0.25,0.40,0.55],
     ph:[4.2,5,6.5,7.3], clay:[-1,0,30,48], tmax:[0,15,27,33], aspect:[-2,-1.5,-1,3], // caesarea: termófila, prefiere solana
     frostPenalty:frostRamp(-3,2),
     season:[0,0,0,0,0,0.2,0.5,0.9,1,1,0.7,0.2] },
   niscalo:  { title:'Níscalo', sub:'Lactarius deliciosus · asociado a pinos', color:'#c23b22',
     lag:10,
-    rainTrig:[10,35,95,205], tmean:[3,8,16,21], soilT:[4,8,15,20], soilM:[0.12,0.24,0.42,0.55],
+    rainTrig:[15,55,115,225], rh:[45,72,100,101], tmean:[3,8,16,21], soilT:[4,8,15,20], soilM:[0.17,0.26,0.42,0.55],
     ph:[4.5,5.2,7.5,8.2], clay:[-1,0,35,50], tmax:[0,8,18,25], aspect:[-3,0,1.5,2], // níscalo: tolera más suelos; leve preferencia por umbría
     frostPenalty:frostRamp(-7,-1),
     season:[0.1,0,0,0.05,0.1,0,0.05,0.2,0.7,1,1,0.5] }
 };
 // AGUA: factor limitante (ley del mínimo). Sin agua no hay seta, por bueno que sea el resto,
 // así que entra como multiplicador aparte y no se puede compensar con pH ni temperatura.
-const WATER = { rainTrig:3, soilM:2 };
+// La humedad del aire entra aquí porque es agua que no cae como lluvia: con niebla y rocío el
+// suelo apenas se seca y la brotada aguanta. En los 3 días con setas la HR media de 10 días fue
+// del 78-85 %; en los 4 sin setas, del 51-63 %.
+const WATER = { rainTrig:3, soilM:2, rh:1.5 };
 // Crecimiento y sitio: sí se compensan entre sí.
-const WEIGHTS = { tmean:2, tmax:1.5, soilT:2, ph:2, clay:1, aspect:1 };
+const WEIGHTS = { tmean:2, tmax:1.5, soilT:2, ph:1, clay:0.5, aspect:1 };
 const FACTOR_KEYS = [...Object.keys(WATER), ...Object.keys(WEIGHTS)];
 
 // Hábitat según CORINE Land Cover (código de 3 cifras): multiplicador por especie. Ambas son micorrícicas: sin árbol hospedador no hay seta.
@@ -544,14 +664,22 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 
 // ---------- Mapa ----------
 const map = L.map('map').setView([DEFAULT.lat, DEFAULT.lon], 11);
-const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, attribution:'© OpenStreetMap' });
+// Los servidores de teselas de OpenStreetMap los mantienen voluntarios y su política de uso no
+// admite que una aplicación tire de ellos: bloquean. Se usan proveedores que sí lo permiten.
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+const mtn = L.tileLayer('https://www.ign.es/wmts/mapa-raster?service=WMTS&request=GetTile&version=1.0.0&layer=MTN&style=default&tilematrixset=GoogleMapsCompatible&format=image/jpeg&tilematrix={z}&tilerow={y}&tilecol={x}',
+  { maxZoom:18, attribution:'MTN © Instituto Geográfico Nacional (CC-BY 4.0)' });
+const calle = L.tileLayer(ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+  { maxZoom:19, attribution:'© Esri, HERE, Garmin, OpenStreetMap contributors' });
 const pnoa = L.tileLayer('https://www.ign.es/wmts/pnoa-ma?service=WMTS&request=GetTile&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&format=image/jpeg&tilematrix={z}&tilerow={y}&tilecol={x}',
   { maxZoom:19, attribution:'PNOA © Instituto Geográfico Nacional (CC-BY 4.0)' });
-const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+const esri = L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',
   { maxZoom:19, attribution:'Imágenes © Esri, Maxar, Earthstar Geographics' });
-const topo = L.tileLayer('https://tile.opentopomap.org/{z}/{x}/{y}.png',
-  { maxZoom:17, attribution:'© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)' });
-const BASES = { 'Mapa': osm, 'Satélite (IGN, España)': pnoa, 'Satélite (Esri, mundial)': esri, 'Relieve (curvas de nivel)': topo };
+const topo = L.tileLayer(ESRI+'World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+  { maxZoom:19, attribution:'© Esri, HERE, Garmin, FAO, NOAA' });
+const BASES = { 'Mapa (IGN)': mtn, 'Mapa (mundial)': calle, 'Satélite (IGN, España)': pnoa,
+                'Satélite (mundial)': esri, 'Relieve': topo };
+const osm = mtn; // capa por defecto
 const savedBase = localStorage.getItem('setas-base');
 (BASES[savedBase] || osm).addTo(map);
 L.control.layers(BASES, null, { position:'topright' }).addTo(map);
@@ -565,9 +693,11 @@ window.addEventListener('load', () => { map.invalidateSize(); setTimeout(() => m
 document.getElementById('go').onclick = async () => {
   const q = document.getElementById('q').value.trim(); if(!q) return;
   try {
-    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));
+    // Geocodificador de Open-Meteo: pensado para aplicaciones, a diferencia del de OSM
+    const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=es&format=json&name='+encodeURIComponent(q));
     const j = await r.json();
-    if (j[0]) { map.setView([+j[0].lat, +j[0].lon], 12); select(+j[0].lat, +j[0].lon, j[0].display_name.split(',')[0]); }
+    const h = j.results && j.results[0];
+    if (h) { map.setView([h.latitude, h.longitude], 12); select(h.latitude, h.longitude, h.name); }
     else setStatus('No se encontró ese lugar.');
   } catch(e) { setStatus('Error en la búsqueda.'); }
 };
@@ -590,17 +720,11 @@ async function select(lat, lon, name) {
   document.getElementById('sitioNombre').value = name || '';
   resetHist();
   setStatus('Consultando datos meteorológicos…');
-  const url = 'https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
-    '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,temperature_2m_mean,et0_fao_evapotranspiration'+
-    '&hourly=soil_temperature_6cm,soil_moisture_3_9cm,temperature_2m'+
-    '&past_days='+PAST+'&forecast_days='+FUT+'&timezone=auto';
   try {
-    const r = await fetch(url); if(!r.ok) throw new Error(r.status);
-    const d = await r.json();
-    const S = series(d); extendForecast(S);
+    const { S, d } = await fetchSeries(lat, lon); extendForecast(S);
     S.terrain = {};
     render(S, d); // el tiempo se muestra ya; el terreno se añade cuando llegue
-    setStatus((name||`${lat.toFixed(4)}, ${lon.toFixed(4)}`)+` · altitud ${Math.round(d.elevation)} m · ${new Date().toLocaleDateString('es-ES')}`);
+    setStatus((name||`${lat.toFixed(4)}, ${lon.toFixed(4)}`)+` · altitud ${Math.round(d.elevation)} m · ${new Date().toLocaleDateString('es-ES')} · ${S.fuente}`);
     document.getElementById('terreno').innerHTML = '<b>Terreno</b><p class="note">Consultando suelo…</p>';
     document.getElementById('normativa').innerHTML = '<p class="note" style="text-align:left">Averiguando la comunidad…</p>';
     const mine = ++selectId;
@@ -649,15 +773,6 @@ function aspectFrom(lat, E, W, N, S, dLat, dLon) {
 async function fetchTerrain(lat, lon) {
   const t = {};
   const soil = fetchSoil(lat, lon, t);
-  const q = '[out:json][timeout:20];(way(around:250,'+lat+','+lon+')["natural"~"wood|scrub|heath|grassland"];'+
-            'way(around:250,'+lat+','+lon+')["landuse"~"forest|farmland|meadow|orchard"];);out tags 20;';
-  const forest = fetchT('https://overpass-api.de/api/interpreter', { method:'POST', body:'data='+encodeURIComponent(q),
-      headers:{'Content-Type':'application/x-www-form-urlencoded'} })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(j => { t.land = [...new Set(j.elements.map(e => e.tags.leaf_type==='broadleaved'?'bosque de hoja ancha' : e.tags.leaf_type==='needleleaved'?'bosque de coníferas' :
-        e.tags.natural==='wood'||e.tags.landuse==='forest'?'bosque' : e.tags.natural==='scrub'?'matorral' : e.tags.natural==='heath'?'brezal' :
-        e.tags.natural==='grassland'||e.tags.landuse==='meadow'?'pastizal' : e.tags.landuse==='farmland'?'cultivo' : 'frutales'))]; })
-    .catch(() => {});
   // Orientación y pendiente: altitud en el centro y a ~300 m al E, O, N y S
   const dLat = 0.003, dLon = 0.003/Math.cos(lat*Math.PI/180);
   const elev = fetchT('https://api.open-meteo.com/v1/elevation?latitude='+[lat,lat,lat,lat+dLat,lat-dLat].join(',')+
@@ -667,7 +782,7 @@ async function fetchTerrain(lat, lon) {
     .catch(() => {});
   const clc = fetchClcArea(lat, lon).then(cs => { if (cs) t.clc = cs; });
   const zona = fetchZona(lat, lon).then(z => { t.zona = z; renderNormativa(z); });
-  await Promise.all([soil, forest, elev, clc, zona]);
+  await Promise.all([soil, elev, clc, zona]);
   return t;
 }
 const compass = a => ['N','NE','E','SE','S','SO','O','NO'][Math.round(a/45)%8];
@@ -682,7 +797,10 @@ function series(d, keys = { st:'soil_temperature_6cm', sm:'soil_moisture_3_9cm' 
   const th = d.hourly.temperature_2m, hrsAvg = (i, hrs) => { if (!th) return null;
     const v = hrs.map(h => th[i*24+h]).filter(x => x != null); return v.length ? mean(v) : null; };
   const DIA = [8,9,10,11,12,13,14,15,16,17,18,19,20], NOCHE = [0,1,2,3,4,5,6,7,21,22,23];
-  return { time:d.daily.time, P:d.daily.precipitation_sum, Tm:d.daily.temperature_2m_mean,
+  const rhh = d.hourly.relative_humidity_2m;
+  const RH = d.daily.time.map((_,i) => { if (!rhh) return null;
+    const v = rhh.slice(i*24, i*24+24).filter(x => x != null); return v.length ? mean(v) : null; });
+  return { RH, time:d.daily.time, P:d.daily.precipitation_sum, Tm:d.daily.temperature_2m_mean,
            Tn:d.daily.temperature_2m_min, Tx:d.daily.temperature_2m_max, ET:d.daily.et0_fao_evapotranspiration,
            Td:d.daily.time.map((_,i) => hrsAvg(i, DIA)), Tnoche:d.daily.time.map((_,i) => hrsAvg(i, NOCHE)),
            ST:dayAvg(keys.st), SM:dayAvg(keys.sm) };
@@ -695,12 +813,12 @@ function extendForecast(S) {
   S.nReal = S.time.length; // último día con previsión real
   const last = S.nReal - 1, base = new Date(S.time[last] + 'T12:00:00Z');
   const t3 = a => { const v = [a[last-2], a[last-1], a[last]].filter(x => x != null); return v.length ? mean(v) : null; };
-  const Tm = t3(S.Tm), Tn = t3(S.Tn), Tx = t3(S.Tx), Td = t3(S.Td), Tno = t3(S.Tnoche), ST = t3(S.ST), ET = t3(S.ET);
+  const Tm = t3(S.Tm), Tn = t3(S.Tn), Tx = t3(S.Tx), Td = t3(S.Td), Tno = t3(S.Tnoche), ST = t3(S.ST), ET = t3(S.ET), rh3 = t3(S.RH);
   let sm = S.SM[last];
   for (let k = 1; k <= MAXLAG; k++) {
     S.time.push(new Date(base.getTime() + k*864e5).toISOString().slice(0,10));
     S.P.push(0); S.ET.push(ET); S.Tm.push(Tm); S.Tn.push(Tn); S.Tx.push(Tx);
-    S.Td.push(Td); S.Tnoche.push(Tno); S.ST.push(ST);
+    S.Td.push(Td); S.Tnoche.push(Tno); S.ST.push(ST); S.RH.push(rh3);
     sm = sm == null ? null : sm*0.96; S.SM.push(sm); // sin lluvia el suelo se seca
   }
 }
@@ -710,7 +828,8 @@ function extendForecast(S) {
 // el peso sube hasta `lag` días atrás y luego decae con una cola larga, como una brotada que se
 // va agotando. El total se escala a "equivalente de 10 días" para que los umbrales no cambien.
 function triggerRain(S, i, lag) {
-  const sube = lag, baja = Math.round(lag*1.5); // sube hasta el retardo y decae con cola larga
+  const sube = lag, baja = Math.round(lag*3); // sube hasta el retardo y decae con cola muy larga:
+  // la brotada no se acaba por calendario sino porque el suelo se seca, y de eso se encarga soilM
   let acc = 0, wsum = 0;
   for (let d = 0; d <= lag + baja; d++) {
     const w = d < lag ? d/sube : 1 - (d-lag)/(baja+1);
@@ -798,31 +917,32 @@ const sinTildes = x => (x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCa
 function comunidadClave(state) {
   const t = sinTildes(state);
   if (/extremadura/.test(t)) return 'extremadura';
-  if (/castilla.*leon/.test(t)) return 'castillayleon';
-  if (/castilla.*mancha/.test(t)) return 'castillalamancha';
+  if (/castil.*le[oó]n/.test(t)) return 'castillayleon';
+  if (/castil.*mancha/.test(t)) return 'castillalamancha';
   if (/catalu|catalonia/.test(t)) return 'cataluna';
   if (/arago/.test(t)) return 'aragon';
-  if (/navarr|nafarroa/.test(t)) return 'navarra';
+  if (/navarr|nafarroa|navarre/.test(t)) return 'navarra';
   if (/rioja/.test(t)) return 'larioja';
   if (/galicia|galiza/.test(t)) return 'galicia';
-  if (/valencia/.test(t)) return 'valenciana';
+  if (/valencia|valencian/.test(t)) return 'valenciana';
   if (/madrid/.test(t)) return 'madrid';
-  if (/andaluc/.test(t)) return 'andalucia';
+  if (/andaluc|andalus/.test(t)) return 'andalucia';
   if (/cantabria/.test(t)) return 'cantabria';
   if (/euskadi|vasco|basque/.test(t)) return 'euskadi';
   if (/asturias/.test(t)) return 'asturias';
-  if (/canaria/.test(t)) return 'canarias';
+  if (/canar/.test(t)) return 'canarias';
   if (/balear/.test(t)) return 'baleares';
   if (/murcia/.test(t)) return 'murcia';
   return null;
 }
-// Comunidad, provincia y municipio del punto (OpenStreetMap / Nominatim)
+// Comunidad, provincia y municipio del punto. BigDataCloud está pensado para uso desde el
+// navegador; el de OpenStreetMap lo mantienen voluntarios y su política no admite este uso.
 function fetchZona(lat, lon) {
-  return fetchT('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&addressdetails=1&lat='+lat+'&lon='+lon)
+  return fetchT('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=es&latitude='+lat+'&longitude='+lon)
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(j => { const a = j.address || {};
-      return { pais:a.country_code, paisNombre:a.country, com:a.state, prov:a.province || a.county,
-               muni:a.municipality || a.town || a.village || a.city || a.hamlet }; })
+    .then(j => ({ pais:(j.countryCode||'').toLowerCase(), paisNombre:j.countryName,
+                  com:j.principalSubdivision, prov:(j.localityInfo?.administrative||[]).filter(a=>a.adminLevel===6).map(a=>a.name)[0],
+                  muni:j.city || j.locality }))
     .catch(() => null);
 }
 function renderNormativa(z) {
@@ -845,6 +965,98 @@ function renderNormativa(z) {
     ' — web oficial</a> · y pregunta en el ayuntamiento de ' + esc(z.muni || 'la zona') + '</span></div>';
 }
 
+
+// El endpoint de previsión, para los días pasados, devuelve el propio modelo de pronóstico, no
+// observaciones. En montaña se equivoca mucho: en Hervás daba 28 mm donde el reanálisis ERA5 da 77,
+// y una humedad de suelo del 11 % frente al 19 % real. Como el índice depende sobre todo del agua
+// caída, hay que usar el reanálisis para el pasado y dejar el modelo solo para el futuro.
+const HIST_SOIL = { st:'soil_temperature_0_to_7cm', sm:'soil_moisture_0_to_7cm' };
+const iso = d => d.toISOString().slice(0,10);
+
+async function fetchSeries(lat, lon) {
+  const fc = await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
+    '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,temperature_2m_mean,et0_fao_evapotranspiration'+
+    '&hourly=soil_temperature_6cm,soil_moisture_3_9cm,temperature_2m,relative_humidity_2m'+
+    '&past_days='+PAST+'&forecast_days='+FUT+'&timezone=auto');
+  if (!fc.ok) throw new Error(fc.status);
+  const d = await fc.json();
+  const S = series(d);
+  S.fuente = 'modelo de previsión';
+  try {
+    const fin = iso(new Date(Date.now() - 5*864e5)); // el archivo va con ~5 días de retraso
+    if (fin > S.time[0]) {
+      const r = await fetchT('https://archive-api.open-meteo.com/v1/archive?latitude='+lat+'&longitude='+lon+
+        '&start_date='+S.time[0]+'&end_date='+fin+
+        '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,temperature_2m_mean,et0_fao_evapotranspiration'+
+        '&hourly='+HIST_SOIL.st+','+HIST_SOIL.sm+',temperature_2m,relative_humidity_2m&timezone=auto');
+      if (r.ok) { mergeArchivo(S, series(await r.json(), HIST_SOIL)); S.fuente = 'reanálisis ERA5 + previsión'; }
+    const y = S.time[TODAY].slice(0,4);
+    const v = await fetchT('https://archive-api.open-meteo.com/v1/archive?latitude='+lat+'&longitude='+lon+
+      '&start_date='+y+'-06-01&end_date='+(y+'-10-31' < S.time[TODAY] ? y+'-10-31' : S.time[TODAY])+'&daily=precipitation_sum&timezone=auto');
+    if (v.ok) { const j = await v.json(); S.verano = sum(j.daily.precipitation_sum.filter(x => x != null)); }
+    }
+  } catch(_) { /* si el archivo falla, se sigue con el modelo de previsión */ }
+  return { S, d };
+}
+
+// Sustituye el pasado por el reanálisis y corrige el salto que queda en el empalme: las dos fuentes
+// miden la humedad y la temperatura del suelo a distinta profundidad y con distinto sesgo.
+function mergeArchivo(S, A) {
+  const pos = new Map(S.time.map((t,i) => [t,i]));
+  const CAMPOS = ['P','Tm','Tn','Tx','ET','Td','Tnoche','ST','SM','RH'];
+  const antes = { ST:[], SM:[] }, despues = { ST:[], SM:[] };
+  let ultimo = -1;
+  A.time.forEach((t, j) => {
+    const i = pos.get(t); if (i == null) return;
+    if (A.P[j] == null) return;                 // día sin datos en el archivo
+    for (const k of ['ST','SM']) if (S[k][i] != null && A[k][j] != null) { antes[k].push(S[k][i]); despues[k].push(A[k][j]); }
+    for (const k of CAMPOS) if (A[k][j] != null) S[k][i] = A[k][j];
+    ultimo = Math.max(ultimo, i);
+  });
+  if (ultimo < 0) return;
+  S.nArchivo = ultimo + 1; // hasta aquí los datos son del reanálisis
+  for (const k of ['ST','SM']) {
+    const n = Math.min(15, antes[k].length); if (!n) continue;
+    const off = mean(despues[k].slice(-n)) - mean(antes[k].slice(-n));
+    for (let i = ultimo+1; i < S[k].length; i++) if (S[k][i] != null) S[k][i] = Math.max(0, S[k][i] + off);
+  }
+}
+
+// Lo que cuenta no es el aire de hoy, sino el que mojó el terreno hace unos días y lo que ha
+// venido después: con niebla y rocío el suelo apenas se seca, y en bosque cerrado eso se mantiene.
+function rhMedia(S, i, lag) {
+  const v = S.RH.slice(Math.max(0, i-lag-10), i+1).filter(x => x != null);
+  return v.length ? mean(v) : null;
+}
+
+// Lluvia de verano (1 jun - 30 sep). La bibliografía señala la precipitación acumulada de finales
+// de verano como un motor de la producción, y los datos lo respaldan: en Deleitosa los dos años con
+// setas tuvieron 69 y 83 mm de verano frente a 31 mm del año malo, y el Valle del Ambroz, donde sí
+// hay setas, tuvo 90 mm con la misma lluvia de octubre que Deleitosa. Un verano seco estresa al
+// árbol y al micelio, y la lluvia de otoño no lo repara de inmediato.
+function veranoDeSerie(S) {
+  const y = S.time[Math.min(S.time.length-1, 60)].slice(0,4);
+  const ini = y+'-06-01', fin = y+'-10-31';
+  let total = 0, dias = 0;
+  for (let k = 0; k < S.time.length; k++) {
+    if (S.time[k] < ini || S.time[k] > fin) continue;
+    if (S.P[k] != null) { total += S.P[k]; dias++; }
+  }
+  return dias >= 100 ? total : null; // sin casi toda la ventana no se aplica
+}
+// 0,45 con un verano de 20 mm o menos; 1 a partir de 75 mm
+const cebado = v => v == null ? 1 : v <= 80 ? 0.25 : v >= 200 ? 1 : 0.25 + 0.75*(v-80)/120;
+
+// La época del año como escalón mensual crea un salto artificial el día 1 de cada mes: el boletus
+// pasaba de 1,0 el 30 de noviembre a 0,6 el 1 de diciembre. Se interpola entre meses, anclando cada
+// valor a mitad de mes, de modo que finales de noviembre ya va decayendo hacia el invierno.
+function seasonAt(arr, d) {
+  const m = d.getMonth(), dias = new Date(d.getFullYear(), m+1, 0).getDate();
+  const t = (d.getDate() - 15) / dias;              // -0,5 a +0,5
+  const otro = t >= 0 ? (m+1)%12 : (m+11)%12;
+  return arr[m] + (arr[otro] - arr[m]) * Math.abs(t);
+}
+
 // Índice de APARICIÓN para el día i: el agua que disparó la fructificación se mira con
 // retardo (s.lag días, el tiempo que tarda la seta en hacerse visible); la temperatura y la
 // humedad del suelo se miran ahora, porque es cuando el carpóforo está creciendo.
@@ -853,11 +1065,11 @@ function scoreAt(S, i) {
   const tmin7 = Math.min(...win(S.Tn,7));
   const crece = { tmean:mean(win(S.Tm,5)), tmax:mean(win(S.Tx,5)), soilT:mean(win(S.ST,5)),
                   ph:S.terrain?.ph, clay:S.terrain?.clay, aspect:S.terrain?.aspect };
-  const month = new Date(S.time[i]).getMonth();
+  const fecha = new Date(S.time[i]);
   const dem = rainDemand(S, i);
   const out = {}; let vals = null;
   for (const [k,s] of Object.entries(SPECIES)) {
-    const v = { ...crece, rainTrig:triggerRain(S, i, s.lag), soilM:soilSustained(S, i, s.lag) };
+    const v = { ...crece, rainTrig:triggerRain(S, i, s.lag), soilM:soilSustained(S, i, s.lag), rh:rhMedia(S, i, s.lag) };
     const f = {};
     // el umbral de lluvia se escala con lo seco que esté el sitio; el resto de rangos son fijos
     const rango = key => key==='rainTrig' ? s.rainTrig.map(x => x*dem) : s[key];
@@ -869,9 +1081,10 @@ function scoreAt(S, i) {
       }
       return w ? Math.exp(lw/w) : 1; };
     const agua = gm(WATER), resto = gm(WEIGHTS);
-    const frost = s.frostPenalty(tmin7), season = s.season[month];
+    const frost = s.frostPenalty(tmin7), season = seasonAt(s.season, fecha);
     const habitat = S.terrain?.clc?.length ? habitatFactor(k, S.terrain.clc) : null; // null = sin dato, no penaliza
-    out[k] = { score:Math.round(100*agua*resto*frost*season*(habitat ?? 1)), f, agua, dem, frost, season, habitat, vals:v };
+    const verano = cebado(S.verano);
+    out[k] = { score:Math.round(100*agua*resto*frost*season*verano*(habitat ?? 1)), f, agua, dem, frost, season, habitat, verano, vals:v };
     if (!vals) vals = v;
   }
   return { vals, tmin7, out };
@@ -885,20 +1098,19 @@ const dayName = (t,opts) => new Date(t).toLocaleDateString('es-ES', opts||{weekd
 
 function render(S, d) {
   const { vals, tmin7, out } = scoreAt(S, TODAY);
-  const names = { rainTrig:'Lluvia disparadora', tmean:'T. media 5 d', tmax:'T. máx. 5 d', soilT:'T. suelo 5 d', soilM:'Humedad del suelo (sostenida)', ph:'pH del suelo', clay:'Arcilla', aspect:'Orientación' };
+  const names = { rainTrig:'Lluvia disparadora', tmean:'T. media 5 d', tmax:'T. máx. 5 d', soilT:'T. suelo 5 d', soilM:'Humedad del suelo (sostenida)', rh:'Humedad del aire (desde el disparo)', ph:'pH del suelo', clay:'Arcilla', aspect:'Orientación' };
   const nameOf = (key, s, o) => key==='rainTrig' ? `Lluvia disparadora (~${s.lag} d antes, óptimo ≥${Math.round(s.rainTrig[1]*o.dem)} mm)` : names[key];
-  const fmt = { rainTrig:v=>v.toFixed(0)+' mm', tmean:v=>v.toFixed(1)+' °C', tmax:v=>v.toFixed(1)+' °C', soilT:v=>v.toFixed(1)+' °C', soilM:v=>(v*100).toFixed(0)+' %', ph:v=>v.toFixed(1), clay:v=>v.toFixed(0)+' %',
+  const fmt = { rainTrig:v=>v.toFixed(0)+' mm', tmean:v=>v.toFixed(1)+' °C', tmax:v=>v.toFixed(1)+' °C', soilT:v=>v.toFixed(1)+' °C', soilM:v=>(v*100).toFixed(0)+' %', rh:v=>v.toFixed(0)+' %', ph:v=>v.toFixed(1), clay:v=>v.toFixed(0)+' %',
     aspect:v=>v>0.25?'umbría':v<-0.25?'solana':'neutra / llano' };
   const T = S.terrain || {};
-  document.getElementById('terreno').innerHTML = T.ph==null && !T.land?.length ? '<b>Terreno</b><p class="note">Sin datos de terreno para este punto (el servicio no respondió o no hay cobertura). El cálculo usa solo el tiempo.</p>' :
+  document.getElementById('terreno').innerHTML = T.ph==null && T.clc==null ? '<b>Terreno</b><p class="note">Sin datos de terreno para este punto (el servicio no respondió o no hay cobertura). El cálculo usa solo el tiempo.</p>' :
     `<b>Terreno</b>
      <div class="factor"><span>pH</span><span>${T.ph==null?'—':T.ph.toFixed(1)+' · '+phTxt(T.ph)}</span></div>
      <div class="factor"><span>Textura</span><span>${T.clay==null?'—':textura(T)+` (arcilla ${T.clay.toFixed(0)} %, arena ${T.sand.toFixed(0)} %, limo ${T.silt.toFixed(0)} %)`}</span></div>
      <div class="factor"><span>Materia orgánica</span><span>${T.soc==null?'—':T.soc.toFixed(0)+' g/kg'}</span></div>
      <div class="factor"><span>Relieve</span><span>${T.slope==null?'—':`ladera al ${compass(T.facing)}, pendiente ${T.slope.toFixed(0)}°`+(T.slope<3?' (casi llano)':'')}</span></div>
      <div class="factor"><span>Hábitat (CORINE, 5 puntos)</span><span>${T.clc?.length?clcSummary(T.clc):'—'}</span></div>
-     <div class="factor"><span>Cobertura cercana (OSM)</span><span>${T.land?.length?T.land.join(', '):'sin datos'}</span></div>
-     <p class="note">Suelo: SoilGrids (resolución ~250 m, media 0–15 cm). Cobertura: OpenStreetMap, a menudo incompleta en dehesa; no afecta a la puntuación.</p>`;
+     <p class="note">Suelo: SoilGrids (resolución ~250 m, media 0–15 cm).</p>`;
   const fcol = f => COLORS[f>.66?'g':f>.33?'a':'r'];
   for (const [k,s] of Object.entries(SPECIES)) {
     const o = out[k], c = color(o.score);
@@ -916,8 +1128,9 @@ function render(S, d) {
           <div class="factor"><span>${nameOf(key,s,o)}</span><span>${isNaN(o.vals[key])?'—':fmt[key](o.vals[key])}</span></div>
           <div class="bar"><b style="width:${Math.round(o.f[key]*100)}%;background:${fcol(o.f[key])}"></b></div>`).join('')}
         <div class="factor"><span><b>Agua</b> (factor limitante)</span><span><b>×${o.agua.toFixed(2)}</b></span></div>
+        <div class="factor"><span>Temporada previa${S.verano==null?'':' ('+S.verano.toFixed(0)+' mm jun–oct)'}</span><span>×${o.verano.toFixed(2)}</span></div>
         <div class="factor"><span>Época del año</span><span>×${o.season.toFixed(1)}</span></div>
-        ${o.habitat==null?'':`<div class="factor"><span>Hábitat (${clcSummary(T.clc)})</span><span>×${o.habitat.toFixed(2)}</span></div>`}
+        <div class="factor"><span>Hábitat${o.habitat==null?'':' ('+clcSummary(T.clc)+')'}</span><span>${o.habitat==null?'<i>no disponible, no penaliza</i>':'×'+o.habitat.toFixed(2)}</span></div>
         <div class="factor"><span>Helada (T. mín. 7 d: ${tmin7.toFixed(1)} °C)</span><span>×${o.frost.toFixed(1)}</span></div>
       </div>`;
   }
@@ -1053,7 +1266,6 @@ document.getElementById('sitioLista').onclick = e => {
 renderSitios();
 
 // ---------- Calendario histórico (otoño, 6 temporadas) ----------
-const HIST_SOIL = { st:'soil_temperature_0_to_7cm', sm:'soil_moisture_0_to_7cm' }; // nombres de variables en el archivo ERA5-Land
 const histCache = new Map(), histYearCache = new Map(); // por punto, y por punto+año: el pasado no cambia
 const seq = async (arr, fn) => { const out = []; for (const x of arr) out.push(await fn(x)); return out; };
 async function histFetch(url, opts) { // un reintento si la API responde 429 (demasiadas peticiones)
@@ -1085,10 +1297,10 @@ async function computeHist() {
     const ck = key+'|'+y+'|'+tk; if (y !== Y && histYearCache.has(ck)) return histYearCache.get(ck); // el pasado no cambia
     try {
       const r = await histFetch('https://archive-api.open-meteo.com/v1/archive?latitude='+current.lat+'&longitude='+current.lon+'&start_date='+y+'-06-01&end_date='+end+
-        '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,temperature_2m_mean,et0_fao_evapotranspiration&hourly='+HIST_SOIL.st+','+HIST_SOIL.sm+'&timezone=auto',
+        '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,temperature_2m_mean,et0_fao_evapotranspiration&hourly='+HIST_SOIL.st+','+HIST_SOIL.sm+',relative_humidity_2m&timezone=auto',
         { signal: AbortSignal.timeout(30000) });
       if (!r.ok) throw new Error(r.status);
-      const S = series(await r.json(), HIST_SOIL); S.terrain = terrain;
+      const S = series(await r.json(), HIST_SOIL); S.terrain = terrain; S.verano = veranoDeSerie(S);
       const first = 61, last = S.P.reduce((m, v, i) => v != null ? i : m, 0); // 1 ago ... último día con dato
       const weeks = []; // índice medio de cada semana y especie
       for (let w0 = first; w0 <= last; w0 += 7) {
